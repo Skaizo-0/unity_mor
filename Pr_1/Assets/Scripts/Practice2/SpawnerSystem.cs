@@ -75,7 +75,11 @@ public partial struct SpawnerSystem : ISystem
                 float radius = spawnerState.ValueRW.Random.NextFloat(8f, 15f);
 
                 // вычисляем случайную трехмерную позицию точки появления
-                float3 spawnPos = new float3(math.cos(angle) * radius, 0f, math.sin(angle) * radius);
+                // float3 spawnPos = new float3(math.cos(angle) * radius, 0f, math.sin(angle) * radius);
+                // hascomponent проверяет метку на prefab entity тернарный оператор выбирает высоту центра 0.5 для физического шарика иначе сохраняет прежний ноль
+                float spawnHeight = state.EntityManager.HasComponent<PhysicsUnitTag>(prefabData.EnemyPrefab) ? 0.5f : 0f;
+                // cos и sin переводят угол и радиус в координаты окружности new float3 задает x y z центр окружности остается в начале координат
+                float3 spawnPos = new float3(math.cos(angle) * radius, spawnHeight, math.sin(angle) * radius);
 
                 // задаем позицию созданного entity через команду localtransform
                 ecb.SetComponent(spawnedEntity, LocalTransform.FromPosition(spawnPos));

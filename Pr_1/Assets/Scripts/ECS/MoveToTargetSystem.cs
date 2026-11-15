@@ -104,6 +104,10 @@ public partial struct MoveToTargetSystem : ISystem
 // структура описывающая процесс происходящий на каждом рабочем потоке процессора
 // интерфейс ijobentity обозначает параллельный процесс для каждого подходящего entity
 [BurstCompile]
+// public partial struct MoveToTargetJob : IJobEntity
+// withnone исключает из запроса entity с physicsunittag чтобы старая джоба не меняла позиции физических юнитов одновременно с новой системой
+// typeof передает тип метки атрибут в квадратных скобках настраивает запрос ijobentity а не выполняет отдельную проверку в execute
+[WithNone(typeof(PhysicsUnitTag))]
 public partial struct MoveToTargetJob : IJobEntity
 {
     public float3 TargetPosition; // позиция цели переданная в джобу
