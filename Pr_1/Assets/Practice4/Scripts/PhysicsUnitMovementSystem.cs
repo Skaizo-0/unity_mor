@@ -18,6 +18,7 @@ using Unity.Transforms;
 // updateingroup помещает систему внутрь physicssystemgroup typeof передает тип группы а не ее экземпляр
 [UpdateInGroup(typeof(PhysicsSystemGroup))]
 // задаем порядок до подготовки текущего физического мира чтобы изменения ecs скорости попали в этот шаг физики луч читает доступный collisionworld предыдущей подготовки
+// теперь эта система не читает collisionworld а использует только сохраненный результат groundprobesystem
 [UpdateBefore(typeof(PhysicsInitializeGroup))]
 // partial позволяет генератору ecs дополнить структуру isystem обозначает систему с методами жизненного цикла
 public partial struct PhysicsUnitMovementSystem : ISystem
@@ -47,7 +48,7 @@ public partial struct PhysicsUnitMovementSystem : ISystem
         // открываем блок предыдущего объявления или условия
         {
             // получаем singleton физического мира и передаем collisionworld в поле world джобы это снимок доступных физических тел
-            World = SystemAPI.GetSingleton<PhysicsWorldSingleton>().CollisionWorld,
+            // World = SystemAPI.GetSingleton<PhysicsWorldSingleton>().CollisionWorld,
             // получаем localtransform цели и копируем position в поле target допустимо для наших корневых объектов без родителей
             Target = SystemAPI.GetComponent<LocalTransform>(target).Position,
             // копируем длительность текущего фиксированного шага для одинаковой скорости независимо от частоты кадров
@@ -70,7 +71,7 @@ public partial struct PhysicsUnitMovementJob : IJobEntity
 // открываем блок предыдущего объявления или условия
 {
     // readonly запрещает запись через world и объявляет планировщику что collisionworld только читается параллельно
-    [ReadOnly] public CollisionWorld World;
+    // [ReadOnly] public CollisionWorld World;
     // переданная позиция цели одинакова для всех юнитов в этом запуске джобы
     public float3 Target;
     // float deltatime хранит длительность шага в секундах
@@ -90,6 +91,7 @@ public partial struct PhysicsUnitMovementJob : IJobEntity
         float distance = math.length(delta);
         // normalizesafe делает единичное направление и безопасно возвращает нулевой вектор если длина исходного вектора равна нулю
         float3 dir = math.normalizesafe(delta);
+        /*
         // луч проверяет пол немного впереди и не видит собственный коллайдер
         // переносим точку проверки на 0.65 вперед по направлению к цели чтобы заметить край до попадания центра шарика в разрыв
         float3 sample = transform.Position + dir * 0.65f;
@@ -111,6 +113,8 @@ public partial struct PhysicsUnitMovementJob : IJobEntity
         probe.HitPosition = hit.Position;
         // оператор плюс плюс увеличивает счетчик выполненных лучей на один
         probe.CastCount++;
+        */
+        // результат луча подготовлен отдельной джобой после построения актуального мира
         // сравнение меньше или равно возвращает bool и определяет достигнут ли радиус остановки у цели
         probe.AtTarget = distance <= move.StoppingDistance;
         // сначала полностью обнуляем линейную скорость чтобы при любом раннем return юнит не продолжал ехать по старой скорости
