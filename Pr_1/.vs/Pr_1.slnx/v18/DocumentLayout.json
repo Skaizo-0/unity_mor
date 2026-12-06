@@ -3,24 +3,40 @@
   "WorkspaceRootPath": "D:\\GITH\\unity_mor\\Pr_1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\ReinforcementSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Practice5\\Scripts\\ReinforcementSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\FlowFieldBuildSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Practice6\\Scripts\\FlowFieldBuildSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice5\\scripts\\practice5ui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice5\\scripts\\practice5ui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6components.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6components.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice5\\scripts\\practice5commands.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice5\\scripts\\practice5commands.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6commandsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6commandsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice5\\scripts\\restorestaminasystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice5\\scripts\\restorestaminasystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6unitauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6unitauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice5\\scripts\\practice5authoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice5\\scripts\\practice5authoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6ui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6ui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6targetauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6targetauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6statesystems.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6statesystems.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6obstacleauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6obstacleauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\gith\\unity_mor\\pr_1\\assets\\practice6\\scripts\\practice6gridauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\practice6\\scripts\\practice6gridauthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,71 +46,123 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Practice5Authoring.cs",
-              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\Practice5Authoring.cs",
-              "RelativeDocumentMoniker": "Assets\\Practice5\\Scripts\\Practice5Authoring.cs",
-              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\Practice5Authoring.cs",
-              "RelativeToolTip": "Assets\\Practice5\\Scripts\\Practice5Authoring.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T19:57:55.86Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "RestoreStaminaSystem.cs",
-              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\RestoreStaminaSystem.cs",
-              "RelativeDocumentMoniker": "Assets\\Practice5\\Scripts\\RestoreStaminaSystem.cs",
-              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\RestoreStaminaSystem.cs",
-              "RelativeToolTip": "Assets\\Practice5\\Scripts\\RestoreStaminaSystem.cs",
+              "Title": "Practice6UnitAuthoring.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6UnitAuthoring.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6UnitAuthoring.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6UnitAuthoring.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6UnitAuthoring.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T19:57:55.359Z",
+              "WhenOpened": "2026-12-06T20:16:37.83Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Practice5Commands.cs",
-              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\Practice5Commands.cs",
-              "RelativeDocumentMoniker": "Assets\\Practice5\\Scripts\\Practice5Commands.cs",
-              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\Practice5Commands.cs",
-              "RelativeToolTip": "Assets\\Practice5\\Scripts\\Practice5Commands.cs",
+              "DocumentIndex": 4,
+              "Title": "Practice6UI.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6UI.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6UI.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6UI.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6UI.cs",
+              "ViewState": "AgIAAA0BAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T20:16:33.51Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Practice6TargetAuthoring.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6TargetAuthoring.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6TargetAuthoring.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6TargetAuthoring.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6TargetAuthoring.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T19:57:54.954Z",
+              "WhenOpened": "2026-12-06T20:16:29.274Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Practice6ObstacleAuthoring.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6ObstacleAuthoring.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6ObstacleAuthoring.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6ObstacleAuthoring.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6ObstacleAuthoring.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T20:14:49.517Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Practice6StateSystems.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6StateSystems.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6StateSystems.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6StateSystems.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6StateSystems.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T20:11:32.549Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Practice6GridAuthoring.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6GridAuthoring.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6GridAuthoring.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6GridAuthoring.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6GridAuthoring.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T20:11:23.438Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Practice5UI.cs",
-              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\Practice5UI.cs",
-              "RelativeDocumentMoniker": "Assets\\Practice5\\Scripts\\Practice5UI.cs",
-              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\Practice5UI.cs",
-              "RelativeToolTip": "Assets\\Practice5\\Scripts\\Practice5UI.cs",
+              "Title": "Practice6Components.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6Components.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6Components.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6Components.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6Components.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T19:57:54.487Z",
+              "WhenOpened": "2026-12-06T20:11:05.774Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Practice6CommandSystem.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6CommandSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\Practice6CommandSystem.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\Practice6CommandSystem.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\Practice6CommandSystem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T20:11:01.154Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ReinforcementSystem.cs",
-              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\ReinforcementSystem.cs",
-              "RelativeDocumentMoniker": "Assets\\Practice5\\Scripts\\ReinforcementSystem.cs",
-              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice5\\Scripts\\ReinforcementSystem.cs",
-              "RelativeToolTip": "Assets\\Practice5\\Scripts\\ReinforcementSystem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "FlowFieldBuildSystem.cs",
+              "DocumentMoniker": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\FlowFieldBuildSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\Practice6\\Scripts\\FlowFieldBuildSystem.cs",
+              "ToolTip": "D:\\GITH\\unity_mor\\Pr_1\\Assets\\Practice6\\Scripts\\FlowFieldBuildSystem.cs",
+              "RelativeToolTip": "Assets\\Practice6\\Scripts\\FlowFieldBuildSystem.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAAAqwPEAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T19:57:50.669Z",
+              "WhenOpened": "2026-12-06T20:09:31.641Z",
               "EditorCaption": ""
             }
           ]
