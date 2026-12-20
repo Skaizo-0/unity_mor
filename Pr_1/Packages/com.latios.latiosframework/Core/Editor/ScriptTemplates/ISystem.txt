@@ -1,0 +1,25 @@
+﻿using Latios;
+using Unity.Burst;
+using Unity.Collections;
+using Unity.Entities;
+using Unity.Jobs;
+using Unity.Mathematics;
+using Latios.Transforms;
+
+    #ROOTNAMESPACEBEGIN#
+[BurstCompile]
+public partial struct #SCRIPTNAME# : ISystem, ILatiosApi
+{
+    [BurstCompile]
+    public void OnCreate(ref SystemState state)
+    {
+        var api = this.OnCreateForLatios(ref state);
+    }
+
+    [BurstCompile]
+    public void OnUpdate(ref SystemState state)
+    {
+        var api = this.GetApi(ref state);
+    }
+}
+#ROOTNAMESPACEEND#

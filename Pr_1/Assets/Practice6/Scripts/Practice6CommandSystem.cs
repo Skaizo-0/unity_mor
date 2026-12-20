@@ -50,6 +50,8 @@ public partial struct Practice6CommandSystem : ISystem
         float3 targetPos = targetTransformRW.ValueRO.Position;
         var random = commandsRW.ValueRO.Random;
         var ecb = new EntityCommandBuffer(state.WorldUpdateAllocator);
+        // для 3d персонажа с анимацией ноги стоят на нуле а для шарика центр поднят на 0.5
+        float spawnY = state.EntityManager.HasComponent<UnitAnimationState>(prefab) ? 0f : 0.5f;
 
         // создаем запрошенное количество агентов в стартовой зоне противоположной текущему положению цели
         for (int i = 0; i < spawnCount; i++)
@@ -59,7 +61,7 @@ public partial struct Practice6CommandSystem : ISystem
             float baseZ = targetPos.z >= 0f ? -7.5f : 7.5f;
             float3 spawnPos = new float3(
                 baseX + random.NextFloat(-1.5f, 1.5f),
-                0.5f,
+                spawnY,
                 baseZ + random.NextFloat(-1.5f, 1.5f));
 
             Entity unit = ecb.Instantiate(prefab);

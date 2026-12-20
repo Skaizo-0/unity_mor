@@ -15,49 +15,52 @@ public class Practice6UI : MonoBehaviour
     bool hasQuery;
     // переключатель отображения стрелок поля направлений прямо поверх пола
     public bool showFlowFieldInGame = true;
+    // переключатель отображения компактных подписей и полосок стамины над агентами
+    public bool showUnitLabels = true;
 
-    // кешированные увеличенные стили для простого и крупного интерфейса
+    // кешированные стили для аккуратного читаемого интерфейса
     GUIStyle labelStyle;
     GUIStyle buttonStyle;
     GUIStyle toggleStyle;
     GUIStyle badgeStyle;
     GUIStyle arrowStyle;
 
-    // инициализирует крупные стили текста один раз внутри ongui
+    // инициализирует стили текста один раз внутри ongui
     void EnsureStyles()
     {
         if (labelStyle != null) return;
 
         labelStyle = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 18,
+            fontSize = 14,
             fontStyle = FontStyle.Bold,
-            wordWrap = true
+            wordWrap = false,
+            alignment = TextAnchor.MiddleLeft
         };
         labelStyle.normal.textColor = Color.white;
 
         buttonStyle = new GUIStyle(GUI.skin.button)
         {
-            fontSize = 18,
+            fontSize = 14,
             fontStyle = FontStyle.Bold
         };
 
         toggleStyle = new GUIStyle(GUI.skin.toggle)
         {
-            fontSize = 17
+            fontSize = 13
         };
         toggleStyle.normal.textColor = Color.white;
 
         badgeStyle = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 15,
+            fontSize = 11,
             fontStyle = FontStyle.Bold,
             alignment = TextAnchor.MiddleCenter
         };
 
         arrowStyle = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 17,
+            fontSize = 14,
             fontStyle = FontStyle.Bold,
             alignment = TextAnchor.MiddleCenter
         };
@@ -112,12 +115,16 @@ public class Practice6UI : MonoBehaviour
         if (ready)
         {
             if (showFlowFieldInGame) DrawFlowFieldOverlay();
-            DrawUnitsOverlay();
+            if (showUnitLabels) DrawUnitsOverlay();
         }
 
-        float panelWidth = Mathf.Min(420f, Screen.width - 24f);
-        GUILayout.BeginArea(new Rect(14, 14, panelWidth, 230), GUI.skin.box);
-        GUILayout.Space(6);
+        float panelWidth = Mathf.Min(300f, Screen.width - 24f);
+        float panelHeight = 202f;
+        Rect boxRect = new Rect(12f, 12f, panelWidth, panelHeight);
+        GUI.Box(boxRect, GUIContent.none);
+
+        Rect innerRect = new Rect(boxRect.x + 12f, boxRect.y + 10f, boxRect.width - 24f, boxRect.height - 20f);
+        GUILayout.BeginArea(innerRect);
 
         if (ready)
         {
@@ -139,23 +146,24 @@ public class Practice6UI : MonoBehaviour
                 else if (em.IsComponentEnabled<UnitAttackState>(u)) attackCount++;
             }
 
-            GUILayout.Label($"Бег: {moveCount}   |   Отдых: {restCount}   |   Атака: {attackCount}", labelStyle);
-            GUILayout.Space(8);
+            GUILayout.Label($"Бег: {moveCount}  |  Отдых: {restCount}  |  Атака: {attackCount}", labelStyle, GUILayout.Height(24));
+            GUILayout.Space(6);
 
-            if (GUILayout.Button("Добавить агентов (+3)", buttonStyle, GUILayout.Height(48)))
+            if (GUILayout.Button("Добавить агентов (+3)", buttonStyle, GUILayout.Height(36)))
             {
                 RequestSpawn(3);
             }
 
-            GUILayout.Space(6);
+            GUILayout.Space(5);
 
-            if (GUILayout.Button("Переместить цель", buttonStyle, GUILayout.Height(48)))
+            if (GUILayout.Button("Переместить цель", buttonStyle, GUILayout.Height(36)))
             {
                 RequestCycleTarget();
             }
 
-            GUILayout.Space(8);
-            showFlowFieldInGame = GUILayout.Toggle(showFlowFieldInGame, " Показать стрелки пути", toggleStyle);
+            GUILayout.Space(6);
+            showFlowFieldInGame = GUILayout.Toggle(showFlowFieldInGame, " Стрелки пути", toggleStyle);
+            showUnitLabels = GUILayout.Toggle(showUnitLabels, " Подписи над юнитами", toggleStyle);
         }
         else
         {
@@ -165,7 +173,7 @@ public class Practice6UI : MonoBehaviour
         GUILayout.EndArea();
     }
 
-    // рисует над каждым агентом полоску выносливости и его текущее активное состояние
+    // рисует над каждым агентом компактную полоску выносливости и его текущее активное состояние
     void DrawUnitsOverlay()
     {
         Camera cam = Camera.main;
@@ -185,7 +193,9 @@ public class Practice6UI : MonoBehaviour
         foreach (Entity unit in entities)
         {
             float3 pos = em.GetComponentData<LocalTransform>(unit).Position;
-            Vector3 screenPos = cam.WorldToScreenPoint(new Vector3(pos.x, pos.y + 1.1f, pos.z));
+            // поднимаем компактную подпись выше головы персонажа чтобы она не перекрывала 3d модель
+            float heightOffset = em.HasComponent<UnitAnimationState>(unit) ? 2.25f : 1.15f;
+            Vector3 screenPos = cam.WorldToScreenPoint(new Vector3(pos.x, pos.y + heightOffset, pos.z));
             if (screenPos.z <= 0f || screenPos.x < 0f || screenPos.x > Screen.width || screenPos.y < 0f || screenPos.y > Screen.height)
             {
                 continue;
@@ -202,17 +212,17 @@ public class Practice6UI : MonoBehaviour
             Color barColor = isMove ? Color.cyan : isRest ? Color.yellow : new Color(1f, 0.45f, 0.2f, 1f);
 
             float ratio = stamina.Max > 0f ? Mathf.Clamp01(stamina.Current / stamina.Max) : 0f;
-            Rect barRect = new Rect(screenPos.x - 42f, Screen.height - screenPos.y, 84f, 10f);
+            Rect barRect = new Rect(screenPos.x - 22f, Screen.height - screenPos.y, 44f, 5f);
 
-            GUI.color = new Color(0.08f, 0.08f, 0.08f, 0.9f);
+            GUI.color = new Color(0.08f, 0.08f, 0.08f, 0.85f);
             GUI.DrawTexture(barRect, Texture2D.whiteTexture);
 
             GUI.color = barColor;
-            GUI.DrawTexture(new Rect(barRect.x + 1f, barRect.y + 1f, 82f * ratio, 8f), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(barRect.x + 1f, barRect.y + 1f, 42f * ratio, 3f), Texture2D.whiteTexture);
 
             badgeStyle.normal.textColor = barColor;
             GUI.color = Color.white;
-            GUI.Label(new Rect(barRect.x - 8f, barRect.y - 24f, 100f, 22f), stateText, badgeStyle);
+            GUI.Label(new Rect(barRect.x - 10f, barRect.y - 16f, 64f, 16f), stateText, badgeStyle);
         }
 
         GUI.color = prevColor;

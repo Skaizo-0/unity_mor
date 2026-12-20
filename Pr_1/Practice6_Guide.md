@@ -1216,8 +1216,8 @@ public partial struct UnitMoveStateSystem : ISystem
             DeltaTime = SystemAPI.Time.DeltaTime
         };
 
-        // планируем выполнение на рабочем потоке последовательно чтобы безопасно менять битовые маски состояний в чанке
-        state.Dependency = job.Schedule(state.Dependency);
+        // планируем параллельную обработку чанков по рабочим потокам каждый поток меняет биты только своих сущностей в своем чанке
+        state.Dependency = job.ScheduleParallel(state.Dependency);
     }
 }
 ```
@@ -1228,9 +1228,9 @@ public partial struct UnitMoveStateSystem : ISystem
   - `RestStateLookup = SystemAPI.GetComponentLookup<UnitRestState>(false)` — доступ на **запись** (`isReadOnly = false`), чтобы включать отдых.
   - `AttackStateLookup = SystemAPI.GetComponentLookup<UnitAttackState>(false)` — доступ на **запись**, чтобы включать атаку.
   - `GridCellsLookup = SystemAPI.GetBufferLookup<FlowFieldCell>(true)` — доступ **только на чтение** (`isReadOnly = true`), чтобы читать стрелки сетки.
-- **Почему `job.Schedule(state.Dependency)`, а не `ScheduleParallel`?**
-  - `Schedule` всё равно выполняет джобу **на фоновом рабочем потоке под Burst** (не тормозит главный поток).
-  - При этом в Unity биты `IEnableableComponent` хранятся упакованными по 64 сущности в одно 64-битное число (`ulong`). Если два потока одновременно через `ComponentLookup` будут менять биты двух соседних агентов в одном и том же чанке, возможна гонка потоков. `Schedule` полностью исключает гонку и при этом сохраняет Burst-скорость!
+- **Почему `ScheduleParallel` + `[NativeDisableParallelForRestriction]` безопасны?**
+  - `IJobEntity.ScheduleParallel` делит работу по **чанкам** (один чанк целиком обрабатывается одним рабочим потоком).
+  - Внутри `Execute` каждый поток вызывает `Lookup.GetEnabledRefRW(entity)` только для **текущего `entity` своего чанка**, поэтому разные потоки никогда не пересекаются на одних и тех же данных. Атрибут `[NativeDisableParallelForRestriction]` просто разрешает Unity Job Safety System такую запись в `ComponentLookup` внутри параллельной джобы.
 
 ---
 
@@ -1407,7 +1407,7 @@ public partial struct UnitRestStateSystem : ISystem
             DeltaTime = SystemAPI.Time.DeltaTime
         };
 
-        state.Dependency = job.Schedule(state.Dependency);
+        state.Dependency = job.ScheduleParallel(state.Dependency);
     }
 }
 
@@ -1472,7 +1472,6 @@ public partial struct UnitAttackStateSystem : ISystem
     {
         state.RequireForUpdate<Practice6Config>();
         state.RequireForUpdate<Pr6TargetTag>();
-        state.RequireForUpdate<Practice6Commands>();
     }
 
     [BurstCompile]
@@ -1480,29 +1479,24 @@ public partial struct UnitAttackStateSystem : ISystem
     {
         Entity targetEntity = SystemAPI.GetSingletonEntity<Pr6TargetTag>();
         float3 targetPos = SystemAPI.GetComponent<LocalTransform>(targetEntity).Position;
-        Entity commandEntity = SystemAPI.GetSingletonEntity<Practice6Commands>();
 
         var job = new UnitAttackStateJob
         {
             MoveStateLookup = SystemAPI.GetComponentLookup<UnitMoveToTargetState>(false),
-            CommandsLookup = SystemAPI.GetComponentLookup<Practice6Commands>(false),
-            CommandEntity = commandEntity,
             TargetPosition = targetPos,
             DeltaTime = SystemAPI.Time.DeltaTime
         };
 
-        state.Dependency = job.Schedule(state.Dependency);
+        state.Dependency = job.ScheduleParallel(state.Dependency);
     }
 }
 
-// джоба состояния атаки поворачивает агента к цели считает удары и возвращает агента в поиск пути если цель переместили
+// параллельная джоба состояния атаки поворачивает агента к цели считает его удары и возвращает в поиск пути если цель переместили
 [BurstCompile]
 [WithAll(typeof(Pr6UnitTag))]
 public partial struct UnitAttackStateJob : IJobEntity
 {
     [NativeDisableParallelForRestriction] public ComponentLookup<UnitMoveToTargetState> MoveStateLookup;
-    [NativeDisableParallelForRestriction] public ComponentLookup<Practice6Commands> CommandsLookup;
-    public Entity CommandEntity;
     public float3 TargetPosition;
     public float DeltaTime;
 
@@ -1536,17 +1530,12 @@ public partial struct UnitAttackStateJob : IJobEntity
         // возле базы агент также постепенно восстанавливает силы чтобы быть готовым к погоне при смене позиции цели
         stamina.Current = math.min(stamina.Max, stamina.Current + stamina.RecoveryRate * 0.5f * DeltaTime);
 
-        // накапливаем таймер удара и фиксируем атаку по истечении интервала
+        // накапливаем таймер удара и фиксируем атаку в собственном компоненте этого агента без конфликта между потоками
         attack.Timer += DeltaTime;
         if (attack.Timer >= attack.AttackInterval)
         {
             attack.Timer -= attack.AttackInterval;
             attack.HitsDone++;
-
-            // увеличиваем общий счетчик попаданий по цели для отображения в диагностике интерфейса
-            Practice6Commands cmds = CommandsLookup[CommandEntity];
-            cmds.TotalAttackHits++;
-            CommandsLookup[CommandEntity] = cmds;
         }
     }
 }

@@ -1,4 +1,30 @@
 ﻿<Solution>
+  <Project Path="Unity.ShaderGraph.Editor.csproj" />
+  <Project Path="Latios.Calci.csproj" />
+  <Project Path="Unity.Entities.csproj" />
+  <Project Path="Latios.Psyshock.csproj" />
+  <Project Path="Latios.Unika.csproj" />
+  <Project Path="Latios.Core.csproj" />
+  <Project Path="Latios.MachAxle.csproj" />
+  <Project Path="Latios.Calligraphics.csproj" />
+  <Project Path="Unity.Entities.UI.Editor.csproj" />
+  <Project Path="Latios.Myri.csproj" />
+  <Project Path="Unity.Entities.Hybrid.csproj" />
+  <Project Path="Unity.Entities.Graphics.csproj" />
+  <Project Path="Unity.Scenes.Editor.csproj" />
+  <Project Path="Latios.Transforms.csproj" />
+  <Project Path="Latios.Kinemation.csproj" />
+  <Project Path="Unity.Entities.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Unity.Entities.CodeGen.csproj" />
+  <Project Path="Unity.Scenes.csproj" />
+  <Project Path="Latios.LifeFX.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Latios.AuxEcs.csproj" />
+  <Project Path="ACL_Unity.csproj" />
+  <Project Path="Latios.Myri.Editor.csproj" />
+  <Project Path="Latios.Core.Editor.csproj" />
+  <Project Path="Latios.Editor.CompatibilitySetup.csproj" />
+  <Project Path="Latios.Kinemation.Editor.csproj" />
+  <Project Path="Latios.Unika.Editor.csproj" />
 </Solution>
